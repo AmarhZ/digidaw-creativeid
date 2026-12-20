@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import { ScrollProgress } from "./ScrollProgress";
 
 const LINKS = [
   { href: "/", label: "Beranda" },
@@ -37,6 +38,8 @@ export function SiteHeader() {
   const solid = scrolled || open;
 
   return (
+    <>
+    <ScrollProgress />
     <header className={`site-head${scrolled ? " scrolled" : ""}${solid ? "" : " top"}`}>
       <div className="wrap">
         <Logo inverted={!solid} />
@@ -64,5 +67,6 @@ export function SiteHeader() {
         </nav>
       </div>
     </header>
+    </>
   );
 }

@@ -14,7 +14,7 @@ export default async function AboutPage() {
 
       <section className="sec">
         <div className="wrap row" style={{ gap: 56 }}>
-          <Reveal className="stack" style={{ flex: "1 1 460px" }}>
+          <Reveal variant="left" className="stack" style={{ flex: "1 1 460px" }}>
             <span className="ey">Siapa Kami</span>
             <h2 className="h h2">Cerdas seperti burung hantu, tajam dalam eksekusi.</h2>
             <p className="lead">
@@ -42,14 +42,14 @@ export default async function AboutPage() {
 
       <section className="sec sec-dark">
         <div className="wrap row" style={{ alignItems: "flex-start", gap: 64 }}>
-          <Reveal className="stack" style={{ flex: "1 1 400px" }}>
+          <Reveal variant="left" className="stack" style={{ flex: "1 1 400px" }}>
             <span className="ey">Spesialisasi Kami</span>
             <h2 className="h h2">Fokus pada hal yang kami kuasai.</h2>
             <p className="lead">Dari desain hingga peluncuran, satu tim menangani seluruh siklus proyek.</p>
           </Reveal>
           <div className="grid g2" style={{ flex: "1 1 520px", gap: 16 }}>
             {EXPERTISE.map((e, i) => (
-              <Reveal key={e} delay={i * 70} className="spec">{e}</Reveal>
+              <Reveal key={e} variant="zoom" delay={i * 80} className="spec">{e}</Reveal>
             ))}
           </div>
         </div>
@@ -61,7 +61,7 @@ export default async function AboutPage() {
             <SectionHead eyebrow="Tim Kami" title="Orang-orang di balik DIGIDAW." />
             <div className="grid g4">
               {team.map((m, i) => (
-                <Reveal key={m.name} delay={i * 90} className="stack member" style={{ gap: 14 }}>
+                <Reveal key={m.name} variant="zoom" delay={i * 90} className="stack member" style={{ gap: 14 }}>
                   <div className="ph r11">
                     {m.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element

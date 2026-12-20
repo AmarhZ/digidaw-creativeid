@@ -68,17 +68,17 @@ export default async function HomePage() {
       {on("expertise") && (
         <section className="sec sec-dark" id="proses">
           <div className="wrap row" style={{ alignItems: "flex-start", gap: 64 }}>
-            <div className="stack" style={{ flex: "1 1 440px", gap: 28 }}>
+            <Reveal variant="left" className="stack" style={{ flex: "1 1 440px", gap: 28 }}>
               <span className="ey">Keahlian Kami</span>
               <h2 className="h h2">Dedikasi besar melahirkan keahlian yang matang.</h2>
               <p className="lead">Dari desain hingga peluncuran, satu tim menangani seluruh siklus proyek Anda.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                {EXPERTISE.map((e) => <span key={e} className="pill">{e}</span>)}
+                {EXPERTISE.map((e, i) => <Reveal key={e} variant="zoom" delay={150 + i * 70} className="pill">{e}</Reveal>)}
               </div>
-            </div>
+            </Reveal>
             <div className="steps" style={{ flex: "1 1 480px" }}>
               {PROCESS.map((p, i) => (
-                <Reveal key={p.t} delay={i * 110}>
+                <Reveal key={p.t} variant="right" delay={i * 130}>
                   <span className="n">{String(i + 1).padStart(2, "0")}</span>
                   <div className="stack" style={{ gap: 8 }}>
                     <h3 className="h" style={{ fontSize: 24, fontWeight: 600 }}>{p.t}</h3>
@@ -97,7 +97,7 @@ export default async function HomePage() {
             <SectionHead eyebrow="Klien Kami" title="Dipercaya berbagai bidang usaha." />
             <div className="grid g6">
               {clients.map((c, i) => (
-                <Reveal key={c} delay={i * 60} className="card" style={{ padding: 16, textAlign: "center", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", minHeight: 80 }}>{c}</Reveal>
+                <Reveal key={c} variant="zoom" delay={i * 60} className="card" style={{ padding: 16, textAlign: "center", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", minHeight: 80 }}>{c}</Reveal>
               ))}
             </div>
           </div>
@@ -125,12 +125,12 @@ export default async function HomePage() {
       {on("consultation") && (
         <section className="sec sec-sand" id="kontak">
           <div className="wrap row" style={{ alignItems: "flex-start", gap: 64 }}>
-            <Reveal className="stack" style={{ flex: "1 1 400px", gap: 24 }}>
+            <Reveal variant="left" className="stack" style={{ flex: "1 1 400px", gap: 24 }}>
               <span className="ey">Konsultasi Gratis</span>
               <h2 className="h h2">Ayo mulai langkah pertama bisnis digital Anda.</h2>
               <p className="lead">Konsultasi awal gratis dan tanpa kewajiban. Kami bantu Anda memahami detail dan kebutuhan proyek berikutnya, lalu merencanakannya dengan mudah.</p>
             </Reveal>
-            <Reveal delay={120} style={{ flex: "1 1 480px" }}><ContactForm /></Reveal>
+            <Reveal variant="right" delay={120} style={{ flex: "1 1 480px" }}><ContactForm /></Reveal>
           </div>
         </section>
       )}

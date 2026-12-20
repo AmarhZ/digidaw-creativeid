@@ -22,7 +22,7 @@ export default async function ContactPage() {
           <div className="stack" style={{ flex: "1 1 380px" }}>
             {items.length === 0 && <p className="lead">Informasi kontak akan segera tersedia. Silakan kirim pesan lewat formulir.</p>}
             {items.map((i, n) => (
-              <Reveal key={i.label} delay={n * 80} className="card" style={{ display: "flex", gap: 18, alignItems: "flex-start", padding: 24 }}>
+              <Reveal key={i.label} variant="left" delay={n * 90} className="card" style={{ display: "flex", gap: 18, alignItems: "flex-start", padding: 24 }}>
                 <div className="ico" style={{ width: 48, height: 48, flex: "none" }}>{ICONS[i.icon]}</div>
                 <div className="stack" style={{ gap: 4 }}>
                   <span style={{ fontWeight: 600 }}>{i.label}</span>
@@ -31,7 +31,7 @@ export default async function ContactPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={120} style={{ flex: "1 1 520px" }}><ContactForm title="Kirim pesan" /></Reveal>
+          <Reveal variant="right" delay={120} style={{ flex: "1 1 520px" }}><ContactForm title="Kirim pesan" /></Reveal>
         </div>
       </section>
     </>

@@ -14,7 +14,7 @@ export default async function ServicesPage() {
       {SERVICES.map((s, i) => (
         <section key={s.id} id={s.id} className={`sec${i % 2 === 1 ? " sec-sand" : ""}`}>
           <div className="wrap row" style={{ gap: 56, flexDirection: i % 2 === 1 ? "row-reverse" : "row" }}>
-            <Reveal className="stack" style={{ flex: "1 1 460px" }}>
+            <Reveal variant={i % 2 === 0 ? "left" : "right"} className="stack" style={{ flex: "1 1 460px" }}>
               <span style={{ fontFamily: "var(--display)", fontWeight: 700, fontSize: 20, borderBottom: "4px solid var(--gold)", width: 44, paddingBottom: 4 }}>{String(i + 1).padStart(2, "0")}</span>
               <h2 className="h h2">{s.title}</h2>
               <p className="lead">{s.text}</p>
@@ -23,7 +23,7 @@ export default async function ServicesPage() {
               </ul>
               <Link href="/kontak#form" className="btn btn-dark" style={{ alignSelf: "flex-start", marginTop: 8 }}>Diskusikan Proyek</Link>
             </Reveal>
-            <Reveal delay={120} style={{ flex: "1 1 400px" }}>
+            <Reveal variant="zoom" delay={150} style={{ flex: "1 1 400px" }}>
               <div className="ph r43" style={{ background: i % 2 ? "#cfcec6" : "#dad9d2", fontFamily: "var(--display)", fontSize: 28, fontWeight: 700 }}>{s.title}</div>
             </Reveal>
           </div>

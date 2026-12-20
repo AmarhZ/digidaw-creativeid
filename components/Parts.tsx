@@ -56,7 +56,7 @@ export function WorkCard({ work, ratio = "r43", delay = 0 }: { work: Work; ratio
   );
   const style = { display: "flex", flexDirection: "column", gap: 16 } as const;
   return (
-    <Reveal delay={delay} className="work">
+    <Reveal variant="zoom" delay={delay} className="work">
       {work.link_url ? (
         <a href={work.link_url} target="_blank" rel="noopener noreferrer" style={style}>{body}</a>
       ) : (

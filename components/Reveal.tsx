@@ -11,11 +11,17 @@ export function Reveal({
   className = "",
   style,
   delay = 0,
+  variant = "up",
+  immediate = false,
 }: {
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
   delay?: number;
+  /** arah masuk: dari bawah, kiri, kanan, membesar, memudar, atau garis yang memanjang */
+  variant?: "up" | "left" | "right" | "zoom" | "fade" | "line";
+  /** tetap diputar walau elemen sudah terlihat saat halaman dibuka (untuk footer) */
+  immediate?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"idle" | "hidden" | "shown">("idle");
@@ -25,7 +31,7 @@ export function Reveal({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // sudah terlihat saat halaman dibuka: jangan disembunyikan
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    if (!immediate && el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
 
     setState("hidden");
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -47,7 +53,7 @@ export function Reveal({
     };
   }, [delay]);
 
-  const cls = [className, state === "hidden" ? "rv" : state === "shown" ? "rv in" : ""].filter(Boolean).join(" ");
+  const cls = [className, state === "hidden" ? `rv rv-${variant}` : state === "shown" ? `rv rv-${variant} in` : ""].filter(Boolean).join(" ");
   return (
     <div ref={ref} className={cls} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
       {children}
