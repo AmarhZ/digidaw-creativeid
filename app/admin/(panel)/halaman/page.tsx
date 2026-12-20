@@ -24,7 +24,7 @@ export default async function EditPages({ searchParams }: { searchParams: Promis
         <div className="acard" style={{ flex: "0 1 220px", minWidth: 180, padding: 16, gap: 4 }}>
           <span className="tag" style={{ padding: "4px 14px 8px" }}>Halaman</span>
           {(Object.keys(PAGE_LABELS) as PageKey[]).map((k) => (
-            <Link key={k} href={`/admin/halaman?p=${k}`} style={{ padding: "12px 14px", borderRadius: 8, fontWeight: k === key ? 600 : 500, background: k === key ? "var(--sand)" : undefined, borderLeft: k === key ? "4px solid var(--gold)" : "4px solid transparent" }}>
+            <Link key={k} href={`/admin/halaman?p=${k}`} className={`pg${k === key ? " on" : ""}`} aria-current={k === key ? "page" : undefined}>
               {PAGE_LABELS[k]}
             </Link>
           ))}
