@@ -18,3 +18,8 @@ Tanpa `.env.local`, website tetap tampil dengan teks bawaan, tetapi formulir dan
 - `proxy.ts`: melindungi /admin
 - `lib/admin-actions.ts`: semua aksi admin (setiap aksi memeriksa login, dan RLS Supabase memeriksa ulang)
 - `supabase/schema.sql`: tabel, kebijakan RLS, bucket gambar
+
+## Performa
+- Halaman publik dibuat statis (ISR) dan disegarkan tiap 5 menit. Saat admin menyimpan, cache dibersihkan otomatis sehingga perubahan langsung tampil. Bila data diubah langsung di dashboard Supabase, perubahan muncul dalam maksimal 5 menit.
+- Font dihosting sendiri (paket `@fontsource`), logo dioptimalkan lewat `next/image`.
+- Isi `NEXT_PUBLIC_SITE_URL` (misalnya `https://digidaw.id`) agar sitemap dan metadata memakai domain Anda.

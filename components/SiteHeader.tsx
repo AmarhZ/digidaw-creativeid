@@ -33,10 +33,13 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // transparan hanya di puncak halaman dan saat menu seluler tertutup
+  const solid = scrolled || open;
+
   return (
-    <header className={`site-head${scrolled ? " scrolled" : ""}`}>
+    <header className={`site-head${scrolled ? " scrolled" : ""}${solid ? "" : " top"}`}>
       <div className="wrap">
-        <Logo />
+        <Logo inverted={!solid} />
         <button
           type="button"
           className="burger"
@@ -45,7 +48,7 @@ export function SiteHeader() {
           aria-controls="menu-utama"
           onClick={() => setOpen((v) => !v)}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>

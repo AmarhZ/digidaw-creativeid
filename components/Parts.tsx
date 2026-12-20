@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { categoryLabel, type Work } from "@/lib/content";
+import { categoryLabel, type Work } from "@/lib/shared";
 import { Reveal } from "./Reveal";
 
 export function PageHero({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {

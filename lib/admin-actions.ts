@@ -1,13 +1,16 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CATEGORIES, DEFAULT_SETTINGS, HOME_SECTIONS, type PageKey } from "@/lib/content";
 import { createClient, hasSupabase, requireAdmin } from "@/lib/supabase/server";
 
 const str = (fd: FormData, k: string, max = 2000) => String(fd.get(k) ?? "").trim().slice(0, max);
-const refresh = () => revalidatePath("/", "layout");
+const refresh = () => {
+  updateTag("content"); // cache data Supabase untuk halaman publik
+  revalidatePath("/", "layout"); // halaman statis dibuat ulang
+};
 
 async function uploadImage(supabase: Awaited<ReturnType<typeof requireAdmin>>["supabase"], file: File, folder: string) {
   if (!file.type.startsWith("image/")) throw new Error("Berkas harus berupa gambar.");

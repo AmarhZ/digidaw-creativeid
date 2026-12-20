@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getPage, getPublishedWorks } from "@/lib/content";
 import { EXPERTISE, HOME_SERVICES, ICONS, PROCESS } from "@/lib/services";
@@ -25,8 +26,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="art">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/owl.png" alt="Logo burung hantu DIGIDAW" />
+            <Image src="/owl.png" alt="Logo burung hantu DIGIDAW" width={380} height={425} priority sizes="(max-width: 860px) 240px, 340px" />
           </div>
         </div>
       </section>
