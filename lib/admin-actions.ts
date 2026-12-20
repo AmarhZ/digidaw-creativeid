@@ -26,10 +26,19 @@ async function uploadImage(supabase: Awaited<ReturnType<typeof requireAdmin>>["s
 /* ---------- autentikasi ---------- */
 
 export async function login(_prev: { error?: string } | null, fd: FormData) {
-  if (!hasSupabase) return { error: "Supabase belum dikonfigurasi. Isi .env.local terlebih dahulu." };
+  if (!hasSupabase) return { error: "Supabase belum dikonfigurasi. Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY, lalu jalankan ulang." };
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email: str(fd, "email", 200), password: String(fd.get("password") ?? "") });
-  if (error) return { error: "Email atau kata sandi salah." };
+  const { error } = await supabase.auth.signInWithPassword({
+    email: str(fd, "email", 200).toLowerCase(),
+    password: String(fd.get("password") ?? ""),
+  });
+  if (error) {
+    const code = (error as { code?: string }).code ?? "";
+    if (code === "invalid_credentials") return { error: "Email atau kata sandi salah. Pastikan akunnya ada di proyek Supabase yang sama dengan isi .env." };
+    if (code === "email_not_confirmed") return { error: "Akun belum dikonfirmasi. Di Supabase > Authentication > Users, kolom Confirmed harus terisi." };
+    // penyebab lain (kunci API salah, proyek dijeda, jaringan): tampilkan apa adanya agar mudah dilacak
+    return { error: `Gagal masuk (${code || error.status || "error"}): ${error.message}` };
+  }
   redirect("/admin");
 }
 

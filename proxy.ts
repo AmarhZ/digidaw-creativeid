@@ -26,9 +26,12 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
-  if (!data.user && !isLogin) return NextResponse.redirect(new URL("/admin/login", request.url));
-  if (data.user && isLogin) return NextResponse.redirect(new URL("/admin", request.url));
+  // getClaims memeriksa tanda tangan token secara lokal, jauh lebih cepat daripada getUser
+  // (yang selalu menghubungi server Supabase). Aksi yang mengubah data tetap memakai getUser.
+  const { data } = await supabase.auth.getClaims();
+  const authed = Boolean(data?.claims);
+  if (!authed && !isLogin) return NextResponse.redirect(new URL("/admin/login", request.url));
+  if (authed && isLogin) return NextResponse.redirect(new URL("/admin", request.url));
   return response;
 }
 

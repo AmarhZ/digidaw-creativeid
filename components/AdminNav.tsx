@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,7 +12,7 @@ const ITEMS = [
   { href: "/admin/pengaturan", label: "Pengaturan Situs" },
 ];
 
-export function AdminNav({ unread }: { unread: number }) {
+export function AdminNav({ badge }: { badge: ReactNode }) {
   const path = usePathname();
   return (
     <nav className="adm-nav" aria-label="Menu admin">
@@ -20,7 +21,7 @@ export function AdminNav({ unread }: { unread: number }) {
         return (
           <Link key={i.href} href={i.href} className={`nv${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>
             <span>{i.label}</span>
-            {i.href === "/admin/pesan" && unread > 0 && <span className="badge">{unread}</span>}
+            {i.href === "/admin/pesan" && badge}
           </Link>
         );
       })}
