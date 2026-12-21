@@ -17,7 +17,7 @@ function check() {
   items.forEach((it) => {
     const r = it.el.getBoundingClientRect();
     // masuk layar (dengan sedikit margin), sudah terlewati, atau halaman sudah di dasar
-    if (atBottom || r.top < vh - 24 || r.bottom < 0) {
+    if (atBottom || r.top < vh - 2 || r.bottom < 0) {
       items.delete(it);
       it.show();
     }
