@@ -28,8 +28,15 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <h2>Informasi Kontak</h2>
         <div style={{ display: "flex" }}>{field("address", "Alamat")}</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-          {field("phone", "Telepon / WhatsApp", "tel")}{field("email", "Email", "email")}{field("hours", "Jam kerja")}
+          {field("phone", "Telepon", "tel")}{field("email", "Email", "email")}{field("hours", "Jam kerja")}
         </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
+          {field("whatsapp", "Nomor WhatsApp (tombol melayang)", "tel", "08123456789")}
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
+          {field("whatsappMessage", "Pesan awal WhatsApp (Indonesia)")}{field("whatsappMessageEn", "WhatsApp opening message (English)")}
+        </div>
+        <span style={{ color: "var(--muted)", fontSize: 14 }}>Kosongkan nomor bila tidak ingin menampilkan tombol WhatsApp.</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "stretch" }}>
         <div className="acard" style={{ flex: "1 1 360px", minWidth: 0 }}>
@@ -44,6 +51,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <div className="f" style={{ flex: "none" }}>
             <label htmlFor="metaDescription">Deskripsi meta</label>
             <textarea className="in" id="metaDescription" name="metaDescription" rows={4} defaultValue={s.metaDescription} maxLength={400} />
+          </div>
+          <div style={{ display: "flex" }}>{field("metaTitleEn", "Meta title (English)")}</div>
+          <div className="f" style={{ flex: "none" }}>
+            <label htmlFor="metaDescriptionEn">Meta description (English)</label>
+            <textarea className="in" id="metaDescriptionEn" name="metaDescriptionEn" rows={4} defaultValue={s.metaDescriptionEn} maxLength={400} />
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ import { siteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  return { metadataBase: new URL(siteUrl()), title: s.metaTitle, description: s.metaDescription, openGraph: { title: s.metaTitle, description: s.metaDescription, type: "website", locale: "id_ID" } };
+  return { metadataBase: new URL(siteUrl()), title: s.metaTitle, description: s.metaDescription, openGraph: { title: s.metaTitle, description: s.metaDescription, type: "website", locale: "id_ID" }, twitter: { card: "summary_large_image" } };
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

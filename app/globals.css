@@ -195,8 +195,8 @@ td { padding: 14px 20px; border-bottom: 1px solid #e4e4df; font-size: 15px; vert
 .site-head.scrolled { box-shadow: 0 6px 24px rgba(10, 10, 10, 0.08); }
 .nav.open { animation: drop 0.25s ease both; }
 .nav a:not(.btn) { position: relative; }
-.nav a:not(.btn):not(.act)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
-.nav a:not(.btn):not(.act):hover::after { transform: scaleX(1); }
+.nav a:not(.btn):not(.act):not(.lang-sw)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+.nav a:not(.btn):not(.act):not(.lang-sw):hover::after { transform: scaleX(1); }
 
 .btn { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
 .btn:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10, 10, 10, 0.18); }
@@ -347,3 +347,51 @@ tbody tr:hover { background: #faf9f4; }
 .pg { display: block; padding: 12px 14px 9px; border-radius: 8px 8px 0 0; font-weight: 500; border-bottom: 3px solid transparent; transition: background-color 0.2s ease, border-color 0.2s ease; }
 .pg:hover { background: var(--sand); opacity: 1; }
 .pg.on { font-weight: 600; background: var(--sand); border-bottom-color: var(--gold); }
+
+/* ---------- tombol WhatsApp melayang ---------- */
+.wa { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; background: #1ebe57; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28); animation: waIn 0.5s 1.2s ease both, waPulse 2.4s 2s ease-out 3; transition: transform 0.2s; }
+.wa:hover { transform: scale(1.08); }
+.wa:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@keyframes waIn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes waPulse { 0% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(30, 190, 87, 0.55); } 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 0 20px rgba(30, 190, 87, 0); } }
+@media (max-width: 640px) { .wa { right: 14px; bottom: 14px; width: 54px; height: 54px; } }
+@media (prefers-reduced-motion: reduce) { .wa { animation: none; } }
+
+/* ---------- rincian karya ---------- */
+.wk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
+.wk-meta { display: flex; flex-direction: column; gap: 20px; background: var(--sand); border-radius: 12px; padding: 28px; position: sticky; top: calc(var(--nav-h) + 20px); }
+.wk-meta > div { display: flex; flex-direction: column; gap: 6px; }
+.wk-k { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.wk-v { font-size: 17px; font-weight: 600; color: var(--ink); }
+.wk-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.wk-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.65; color: var(--body); }
+.wk-nav { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-top: 28px; }
+.wk-nav a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; max-width: 48%; }
+.wk-nav a:hover .wk-v { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+@media (max-width: 860px) { .wk-grid { grid-template-columns: 1fr; gap: 32px; } .wk-meta { position: static; } }
+
+/* ---------- kembali ke atas, pengalih bahasa, FAQ, efek tombol ---------- */
+.totop { position: fixed; right: 24px; bottom: 92px; z-index: 39; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none; transition: opacity 0.25s, transform 0.25s; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+.totop.on { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { transform: translateY(-3px); }
+.totop:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 640px) { .totop { right: 18px; bottom: 84px; } }
+
+.lang-sw { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid currentColor; border-radius: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; }
+.lang-sw:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); opacity: 1; }
+
+.faq { display: flex; flex-direction: column; border-top: 1px solid var(--line); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 48px 22px 0; font-family: var(--display); font-weight: 600; font-size: 20px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 12px; height: 12px; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: translateY(-70%) rotate(45deg); transition: transform 0.3s; }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); border-color: var(--gold); }
+.faq summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.faq .ans { padding: 0 48px 24px 0; color: var(--body); line-height: 1.7; font-size: 16px; animation: faqIn 0.35s ease; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%); transform: translateX(-120%); pointer-events: none; }
+@media (hover: hover) { .btn:hover::after { transform: translateX(120%); transition: transform 0.7s ease; } }
+@media (prefers-reduced-motion: reduce) { .faq .ans, .btn::after { animation: none; transition: none; } .totop { transition: none; } }
+@media (max-width: 860px) { .nav .lang-sw { margin-top: 12px; border: 1px solid #d6d5ce; padding: 0 12px; } }

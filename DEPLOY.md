@@ -94,6 +94,32 @@ where email = 'email-admin@contoh.com';
 ```
 - Semua akun di daftar Users adalah admin penuh. Buat hanya untuk orang tepercaya.
 
+## 8b. Pembaruan: WhatsApp, rincian karya, pembatas formulir
+
+Jika database Supabase Anda sudah dibuat dengan `schema.sql` versi lama, jalankan migrasi sekali saja:
+
+1. Buka Supabase, lalu **SQL Editor**, lalu **New query**.
+2. Salin seluruh isi `supabase/migrations/002_detail_karya_dan_pembatas.sql`, tempel, klik **Run**. Aman dijalankan berulang.
+3. Di komputer, jalankan `npm install` lalu `npm run dev` (atau push ke GitHub agar Vercel deploy ulang).
+4. Buka **Admin, Pengaturan Situs**, isi **Nomor WhatsApp** (contoh `08123456789`) lalu simpan. Tombol hijau muncul di pojok kanan bawah semua halaman. Kosongkan nomor untuk menyembunyikannya.
+5. Buka **Admin, Kelola Karya**: tiap karya kini punya klien, teknologi, hasil, cerita proyek, dan galeri. Karya tampil di `/karya/nama-karya`.
+
+Pembatas formulir: maksimal 3 pesan per perangkat per 10 menit, 3 per email per jam, dan 40 pesan keseluruhan per 10 menit. Variabel opsional `IP_HASH_SALT` (teks acak bebas) membuat sidik IP lebih sulit ditebak.
+
+## 8c. Pembaruan: dua bahasa (Indonesia dan Inggris)
+
+Bahasa Indonesia tetap di alamat lama (`/karya`), bahasa Inggris di `/en` (`/en/karya`). Tombol **ID / EN** ada di menu atas. Semua teks antarmuka, layanan, proses, FAQ, dan pesan formulir sudah punya versi Inggris.
+
+1. Jalankan `supabase/migrations/003_bahasa_inggris.sql` di Supabase SQL Editor (menambah kolom judul, deskripsi, dan cerita Inggris pada karya). Aman diulang.
+2. `npm install` lalu `npm run dev`, atau push ke GitHub agar Vercel deploy ulang.
+3. Isi terjemahan di admin (semuanya opsional):
+   - **Edit Halaman**: kartu "English version" untuk judul hero, subjudul, tombol, dan cerita perusahaan. Kosong = teks bawaan Inggris.
+   - **Kelola Karya**: kotak "English version" (judul, deskripsi, cerita proyek). Kosong = memakai teks Indonesia.
+   - **Pengaturan Situs**: pesan WhatsApp, judul meta, dan deskripsi meta versi Inggris.
+4. Testimoni, nama klien, nama dan jabatan tim hanya satu bahasa (tampil sama di kedua versi).
+
+Fitur tambahan: tombol kembali ke atas dengan cincin progres, daftar FAQ di halaman Layanan, efek kilau pada tombol. Mesin pencari mendapat tautan `hreflang` dan sitemap dua bahasa otomatis.
+
 ## 9. Pemecahan masalah
 | Gejala | Penyebab dan solusi |
 |---|---|

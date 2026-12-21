@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { href, type Lang } from "@/lib/i18n";
 
-export function Logo({ inverted = false, sub = "CREATIVE ID" }: { inverted?: boolean; sub?: string }) {
+export function Logo({ inverted = false, sub = "CREATIVE ID", lang = "id" }: { inverted?: boolean; sub?: string; lang?: Lang }) {
   return (
-    <Link href="/" className="brand">
+    <Link href={href(lang, "/")} className="brand">
       <span className={`brand-mark${inverted ? " inv" : ""}`}>
         <Image src="/owl.png" alt="" width={42} height={47} priority />
       </span>

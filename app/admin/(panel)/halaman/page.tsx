@@ -16,7 +16,7 @@ export default async function EditPages({ searchParams }: { searchParams: Promis
           <h1 className="h h1">Edit Halaman</h1>
           <span style={{ color: "var(--muted)" }}>Ubah teks dan bagian yang tampil di website.</span>
         </div>
-        <Link href={url} target="_blank" className="btn btn-out">Lihat halaman</Link>
+        <div style={{ display: "flex", gap: 10 }}><Link href={url} target="_blank" className="btn btn-out">Lihat halaman</Link><Link href={url === "/" ? "/en" : `/en${url}`} target="_blank" className="btn btn-out">View in English</Link></div>
       </div>
       {sp.saved && <p className="msg-ok" role="status">Perubahan tersimpan dan sudah tampil di website.</p>}
 
@@ -52,6 +52,31 @@ export default async function EditPages({ searchParams }: { searchParams: Promis
               <div className="f" style={{ flex: "none" }}>
                 <label htmlFor="story">Cerita perusahaan (opsional)</label>
                 <textarea className="in" id="story" name="story" rows={4} defaultValue={page.story ?? ""} maxLength={2000} />
+              </div>
+            )}
+          </div>
+
+          <div className="acard">
+            <h2>English version (opsional)</h2>
+            <span style={{ color: "var(--muted)", fontSize: 14 }}>Tampil di alamat /en. Kosongkan untuk memakai teks bawaan bahasa Inggris.</span>
+            <div className="f" style={{ flex: "none" }}>
+              <label htmlFor="en_heroTitle">Hero title</label>
+              <input className="in" id="en_heroTitle" name="en_heroTitle" defaultValue={page.en?.heroTitle ?? ""} maxLength={200} />
+            </div>
+            <div className="f" style={{ flex: "none" }}>
+              <label htmlFor="en_heroSubtitle">Hero subtitle</label>
+              <textarea className="in" id="en_heroSubtitle" name="en_heroSubtitle" rows={3} defaultValue={page.en?.heroSubtitle ?? ""} maxLength={600} />
+            </div>
+            {key === "home" && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+                <div className="f"><label htmlFor="en_cta1">Primary button</label><input className="in" id="en_cta1" name="en_cta1" defaultValue={page.en?.cta1 ?? ""} maxLength={60} /></div>
+                <div className="f"><label htmlFor="en_cta2">Second button</label><input className="in" id="en_cta2" name="en_cta2" defaultValue={page.en?.cta2 ?? ""} maxLength={60} /></div>
+              </div>
+            )}
+            {key === "about" && (
+              <div className="f" style={{ flex: "none" }}>
+                <label htmlFor="en_story">Company story</label>
+                <textarea className="in" id="en_story" name="en_story" rows={4} defaultValue={page.en?.story ?? ""} maxLength={2000} />
               </div>
             )}
           </div>

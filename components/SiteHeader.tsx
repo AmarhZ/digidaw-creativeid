@@ -6,16 +6,20 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { ScrollProgress } from "./ScrollProgress";
 
-const LINKS = [
-  { href: "/", label: "Beranda" },
-  { href: "/tentang", label: "Tentang" },
-  { href: "/layanan", label: "Layanan" },
-  { href: "/karya", label: "Karya" },
-  { href: "/kontak", label: "Kontak" },
-];
+import { getDict, href, splitPath, type Lang } from "@/lib/i18n";
 
-export function SiteHeader() {
-  const path = usePathname();
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
+  const raw = usePathname();
+  const path = splitPath(raw || "/").path;
+  const other: Lang = lang === "id" ? "en" : "id";
+  const LINKS = [
+    { href: "/", label: t.nav.home },
+    { href: "/tentang", label: t.nav.about },
+    { href: "/layanan", label: t.nav.services },
+    { href: "/karya", label: t.nav.works },
+    { href: "/kontak", label: t.nav.contact },
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -42,11 +46,11 @@ export function SiteHeader() {
     <ScrollProgress />
     <header className={`site-head${scrolled ? " scrolled" : ""}${solid ? "" : " top"}`}>
       <div className="wrap">
-        <Logo inverted={!solid} />
+        <Logo inverted={!solid} lang={lang} />
         <button
           type="button"
           className="burger"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-label={open ? t.nav.close : t.nav.open}
           aria-expanded={open}
           aria-controls="menu-utama"
           onClick={() => setOpen((v) => !v)}
@@ -55,14 +59,17 @@ export function SiteHeader() {
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
-        <nav id="menu-utama" className={`nav${open ? " open" : ""}`} aria-label="Navigasi utama" onClick={() => setOpen(false)}>
+        <nav id="menu-utama" className={`nav${open ? " open" : ""}`} aria-label={t.nav.label} onClick={() => setOpen(false)}>
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={path === l.href ? "act" : undefined} aria-current={path === l.href ? "page" : undefined}>
+            <Link key={l.href} href={href(lang, l.href)} className={path === l.href || (l.href !== "/" && path.startsWith(l.href + "/")) ? "act" : undefined} aria-current={path === l.href ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
-          <Link href="/kontak#form" className="btn btn-dark">
-            Konsultasi Gratis
+          <Link href={`${href(lang, "/kontak")}#form`} className="btn btn-dark">
+            {t.nav.cta}
+          </Link>
+          <Link href={href(other, path)} className="lang-sw" hrefLang={other} lang={other} aria-label={t.nav.switchTo}>
+            {t.nav.switchShort}
           </Link>
         </nav>
       </div>

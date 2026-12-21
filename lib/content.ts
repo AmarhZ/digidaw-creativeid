@@ -54,3 +54,11 @@ export const getPublishedWorks = cache(async (limit?: number): Promise<Work[]> =
     return [];
   }
 });
+
+/** Satu karya terbit berdasarkan slug (atau id untuk tautan lama), beserta karya sebelum/sesudahnya. */
+export const getWorkBySlug = cache(async (slug: string): Promise<{ work: Work; prev: Work | null; next: Work | null } | null> => {
+  const all = await getPublishedWorks();
+  const i = all.findIndex((w) => w.slug === slug || w.id === slug);
+  if (i < 0) return null;
+  return { work: all[i], prev: all[i - 1] ?? null, next: all[i + 1] ?? null };
+});

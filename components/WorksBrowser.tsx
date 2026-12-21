@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { WorkCard } from "@/components/Parts";
 import { Reveal } from "@/components/Reveal";
+import { getDict, type Lang } from "@/lib/i18n";
 import type { Category, Work } from "@/lib/shared";
 
 type Group = { value: Category; label: string; desc: string; items: Work[] };
 
 /** Filter kategori berjalan di browser, jadi pindah kategori instan dan halaman tetap statis. */
-export function WorksBrowser({ groups }: { groups: Group[] }) {
+export function WorksBrowser({ groups, lang }: { groups: Group[]; lang: Lang }) {
+  const t = getDict(lang);
   const [active, setActive] = useState<Category | null>(null);
   const shown = groups.filter((g) => g.items.length > 0 && (!active || g.value === active));
 
@@ -16,7 +18,7 @@ export function WorksBrowser({ groups }: { groups: Group[] }) {
     <>
       <section className="sec-sand" style={{ borderBottom: "1px solid #e4e4df" }}>
         <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 12, paddingTop: 24, paddingBottom: 24 }}>
-          <button type="button" className={`chip${!active ? " on" : ""}`} aria-pressed={!active} onClick={() => setActive(null)}>Semua</button>
+          <button type="button" className={`chip${!active ? " on" : ""}`} aria-pressed={!active} onClick={() => setActive(null)}>{t.common.all}</button>
           {groups.map((c) => (
             <button key={c.value} type="button" className={`chip${active === c.value ? " on" : ""}`} aria-pressed={active === c.value} onClick={() => setActive(c.value)}>
               {c.label}
@@ -26,7 +28,7 @@ export function WorksBrowser({ groups }: { groups: Group[] }) {
       </section>
 
       {shown.length === 0 ? (
-        <section className="sec"><div className="wrap"><p className="lead">Belum ada karya yang ditampilkan.</p></div></section>
+        <section className="sec"><div className="wrap"><p className="lead">{t.works.none}</p></div></section>
       ) : (
         shown.map((g, i) => (
           <section key={g.value} className="sec" style={{ paddingTop: i === 0 ? 80 : 40, paddingBottom: 40 }}>
@@ -36,7 +38,7 @@ export function WorksBrowser({ groups }: { groups: Group[] }) {
                 <p className="lead" style={{ fontSize: 17 }}>{g.desc}</p>
               </Reveal>
               <div className="grid g2" style={{ gap: 32 }}>
-                {g.items.map((w, n) => <WorkCard key={w.id} work={w} ratio="r169" delay={(n % 2) * 90} />)}
+                {g.items.map((w, n) => <WorkCard key={w.id} work={w} ratio="r169" delay={(n % 2) * 90} lang={lang} />)}
               </div>
             </div>
           </section>

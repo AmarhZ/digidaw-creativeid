@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
 import type { Settings } from "@/lib/content";
+import { getDict, href, type Lang } from "@/lib/i18n";
 
-export function SiteFooter({ settings }: { settings: Settings }) {
+export function SiteFooter({ settings, lang = "id" }: { settings: Settings; lang?: Lang }) {
+  const t = getDict(lang);
   const socials = [
     { label: "Instagram", url: settings.instagram },
     { label: "LinkedIn", url: settings.linkedin },
@@ -15,29 +17,29 @@ export function SiteFooter({ settings }: { settings: Settings }) {
       <div className="wrap">
         <div className="foot-cols">
           <Reveal immediate style={{ flex: "1 1 340px" }}>
-            <Logo inverted />
+            <Logo inverted lang={lang} />
             <p style={{ lineHeight: 1.7, maxWidth: 380 }}>
-              {settings.tagline}. Jasa pembuatan website dan software untuk bisnis yang ingin tumbuh.
+              {settings.tagline}. {t.footer.blurb}
             </p>
           </Reveal>
           <Reveal immediate delay={120}>
-            <b>Kontak</b>
+            <b>{t.footer.contact}</b>
             {settings.address && <span>{settings.address}</span>}
             {settings.phone && <span>{settings.phone}</span>}
             {settings.email && <span>{settings.email}</span>}
             {settings.hours && <span>{settings.hours}</span>}
-            {!settings.address && !settings.phone && !settings.email && <span>Segera hadir</span>}
+            {!settings.address && !settings.phone && !settings.email && <span>{t.footer.soon}</span>}
           </Reveal>
           <Reveal immediate delay={240} style={{ flex: "1 1 140px" }}>
-            <b>Menu</b>
-            <Link href="/tentang">Tentang</Link>
-            <Link href="/layanan">Layanan</Link>
-            <Link href="/karya">Karya</Link>
-            <Link href="/kontak">Kontak</Link>
+            <b>{t.footer.menu}</b>
+            <Link href={href(lang, "/tentang")}>{t.nav.about}</Link>
+            <Link href={href(lang, "/layanan")}>{t.nav.services}</Link>
+            <Link href={href(lang, "/karya")}>{t.nav.works}</Link>
+            <Link href={href(lang, "/kontak")}>{t.nav.contact}</Link>
           </Reveal>
           {socials.length > 0 && (
             <Reveal immediate delay={360} style={{ flex: "1 1 140px" }}>
-              <b>Ikuti kami</b>
+              <b>{t.footer.follow}</b>
               {socials.map((s) => (
                 <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
                   {s.label}
@@ -47,7 +49,7 @@ export function SiteFooter({ settings }: { settings: Settings }) {
           )}
         </div>
         <Reveal immediate variant="fade" delay={480} className="copy">
-          Hak cipta &copy; {new Date().getFullYear()} {settings.name}. Semua hak dilindungi.
+          {t.footer.rights(new Date().getFullYear(), settings.name)}
         </Reveal>
       </div>
     </footer>

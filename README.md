@@ -23,3 +23,12 @@ Tanpa `.env.local`, website tetap tampil dengan teks bawaan, tetapi formulir dan
 - Halaman publik dibuat statis (ISR) dan disegarkan tiap 5 menit. Saat admin menyimpan, cache dibersihkan otomatis sehingga perubahan langsung tampil. Bila data diubah langsung di dashboard Supabase, perubahan muncul dalam maksimal 5 menit.
 - Font dihosting sendiri (paket `@fontsource`), logo dioptimalkan lewat `next/image`.
 - Isi `NEXT_PUBLIC_SITE_URL` (misalnya `https://digidaw.id`) agar sitemap dan metadata memakai domain Anda.
+
+## Fitur tambahan
+- Tombol WhatsApp melayang (diatur di Admin, Pengaturan Situs).
+- Halaman rincian karya `/karya/[slug]`, masuk ke sitemap otomatis.
+- Gambar pratinjau (Open Graph) otomatis, halaman 404 dan error khusus.
+- Pembatas formulir kontak di database (jalankan `supabase/migrations/002_detail_karya_dan_pembatas.sql`).
+- Animasi muncul memakai pengecekan posisi (bukan hanya IntersectionObserver) agar tidak ada elemen yang tertinggal tersembunyi.
+- Dua bahasa: Indonesia di `/`, Inggris di `/en` (kamus di `lib/i18n.ts`, pengalih di menu atas, hreflang dan sitemap otomatis). Terjemahan konten diisi di admin; jalankan `supabase/migrations/003_bahasa_inggris.sql`.
+- Kembali ke atas dengan cincin progres, FAQ di halaman Layanan, efek kilau tombol.

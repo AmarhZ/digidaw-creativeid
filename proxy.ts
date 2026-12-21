@@ -3,6 +3,21 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Melindungi /admin: hanya pengguna yang sudah login yang boleh masuk.
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Halaman publik: bahasa Indonesia tanpa awalan (diteruskan ke /id), Inggris di /en.
+  if (pathname !== "/admin" && !pathname.startsWith("/admin/")) {
+    if (pathname === "/id" || pathname.startsWith("/id/")) {
+      const clean = request.nextUrl.clone();
+      clean.pathname = pathname.slice(3) || "/";
+      return NextResponse.redirect(clean, 308);
+    }
+    if (pathname === "/en" || pathname.startsWith("/en/")) return NextResponse.next();
+    const rewritten = request.nextUrl.clone();
+    rewritten.pathname = `/id${pathname === "/" ? "" : pathname}`;
+    return NextResponse.rewrite(rewritten);
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const isLogin = request.nextUrl.pathname === "/admin/login";
@@ -35,4 +50,5 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+// Semua alamat kecuali berkas statis (ada ekstensi), aset Next, dan gambar pratinjau.
+export const config = { matcher: ["/((?!_next/|opengraph-image|twitter-image|.*\\.[a-zA-Z0-9]+$).*)"] };

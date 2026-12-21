@@ -34,6 +34,22 @@ export function WorkForm({ work }: { work?: Work }) {
         <label htmlFor="description">Deskripsi singkat</label>
         <textarea className="in" id="description" name="description" rows={4} defaultValue={work?.description} maxLength={1000} />
       </div>
+      <fieldset style={{ border: "1px solid var(--line)", borderRadius: 10, padding: 16, display: "flex", flexDirection: "column", gap: 14, margin: 0 }}>
+        <legend style={{ padding: "0 8px", fontWeight: 600 }}>English version (opsional)</legend>
+        <div className="f" style={{ flex: "none" }}>
+          <label htmlFor="title_en">Title</label>
+          <input className="in" id="title_en" name="title_en" defaultValue={work?.title_en ?? ""} maxLength={160} />
+        </div>
+        <div className="f" style={{ flex: "none" }}>
+          <label htmlFor="description_en">Short description</label>
+          <textarea className="in" id="description_en" name="description_en" rows={3} defaultValue={work?.description_en ?? ""} maxLength={1000} />
+        </div>
+        <div className="f" style={{ flex: "none" }}>
+          <label htmlFor="body_en">Project story</label>
+          <textarea className="in" id="body_en" name="body_en" rows={6} defaultValue={work?.body_en ?? ""} maxLength={8000} />
+        </div>
+        <span style={{ color: "var(--muted)", fontSize: 13 }}>Kosong = memakai teks Indonesia.</span>
+      </fieldset>
       <div className="f" style={{ flex: "none" }}>
         <label htmlFor="link_url">Tautan proyek (opsional)</label>
         <input className="in" id="link_url" name="link_url" type="url" placeholder="https://" defaultValue={work?.link_url ?? ""} />

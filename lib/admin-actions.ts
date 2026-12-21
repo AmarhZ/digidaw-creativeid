@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { CATEGORIES, DEFAULT_SETTINGS, HOME_SECTIONS, type PageKey } from "@/lib/content";
+import { CATEGORIES, DEFAULT_SETTINGS, HOME_SECTIONS, slugify, type PageKey } from "@/lib/content";
 import { createClient, hasSupabase, requireAdmin } from "@/lib/supabase/server";
 
 const str = (fd: FormData, k: string, max = 2000) => String(fd.get(k) ?? "").trim().slice(0, max);
@@ -65,6 +65,13 @@ export async function savePage(fd: FormData) {
     heroTitle: str(fd, "heroTitle", 200),
     heroSubtitle: str(fd, "heroSubtitle", 600),
   };
+  // terjemahan Inggris (opsional, kosong = teks bawaan Inggris)
+  next.en = {
+    heroTitle: str(fd, "en_heroTitle", 200),
+    heroSubtitle: str(fd, "en_heroSubtitle", 600),
+    ...(key === "home" ? { cta1: str(fd, "en_cta1", 60), cta2: str(fd, "en_cta2", 60) } : {}),
+    ...(key === "about" ? { story: str(fd, "en_story", 2000) } : {}),
+  };
   if (key === "home") {
     next.cta1 = str(fd, "cta1", 60);
     next.cta2 = str(fd, "cta2", 60);
@@ -123,9 +130,33 @@ export async function saveWork(fd: FormData) {
   const file = fd.get("image");
   if (file instanceof File && file.size > 0) image_url = await uploadImage(supabase, file, "works");
 
+  // galeri: pertahankan yang dicentang, tambah unggahan baru (maks. 8)
+  const gallery: string[] = fd.getAll("keep_gallery").map(String).filter((u) => /^https?:\/\//.test(u));
+  for (const f of fd.getAll("gallery")) {
+    if (f instanceof File && f.size > 0 && gallery.length < 8) gallery.push(await uploadImage(supabase, f, "works"));
+  }
+
+  // slug unik untuk alamat /karya/<slug>
+  const base = slugify(str(fd, "slug", 80) || title) || "karya";
+  let slug = base;
+  for (let i = 2; i < 50; i++) {
+    const { data: dup } = await supabase.from("works").select("id").eq("slug", slug).neq("id", id || "00000000-0000-0000-0000-000000000000").maybeSingle();
+    if (!dup) break;
+    slug = `${base}-${i}`;
+  }
+
   const row = {
     title,
     category,
+    slug,
+    client: str(fd, "client", 160) || null,
+    tech: str(fd, "tech", 300) || null,
+    result: str(fd, "result", 300) || null,
+    body: str(fd, "body", 8000) || null,
+    title_en: str(fd, "title_en", 160) || null,
+    description_en: str(fd, "description_en", 1000) || null,
+    body_en: str(fd, "body_en", 8000) || null,
+    gallery,
     description: str(fd, "description", 1000),
     link_url: str(fd, "link_url", 400) || null,
     image_url,
