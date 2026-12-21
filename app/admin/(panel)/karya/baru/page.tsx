@@ -1,4 +1,4 @@
-import { WorkForm } from "@/components/WorkForm";
+import { WorkForm } from "@/components/admin/WorkForm";
 
 export default function NewWork() {
   return (

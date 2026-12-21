@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { LangSync } from "@/components/LangSync";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { BackToTop } from "@/components/BackToTop";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { PageIn } from "@/components/site/PageIn";
+import { LangSync } from "@/components/site/LangSync";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { BackToTop } from "@/components/site/BackToTop";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { getSettings } from "@/lib/content";
 import { getDict, isLang, LANGS } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/site/seo";
 
 // Halaman publik dibuat statis dan disegarkan otomatis (ISR); admin membersihkan cache saat menyimpan.
 export const revalidate = 300;
@@ -32,7 +33,9 @@ export default async function SiteLayout({ children, params }: { children: React
     <>
       <LangSync lang={getDict(lang).htmlLang} />
       <SiteHeader lang={lang} />
-      <main>{children}</main>
+      <main>
+        <PageIn>{children}</PageIn>
+      </main>
       <SiteFooter settings={settings} lang={lang} />
       <BackToTop lang={lang} />
       <WhatsAppButton settings={settings} lang={lang} />

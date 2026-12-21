@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { savePage } from "@/lib/admin-actions";
-import { ClientsEditor, TeamEditor, TestimonialsEditor } from "@/components/ListEditors";
+import { savePage } from "@/lib/actions/admin";
+import { ClientsEditor, TeamEditor, TestimonialsEditor } from "@/components/admin/ListEditors";
 import { HOME_SECTIONS, PAGE_LABELS, getPage, type PageKey } from "@/lib/content";
 
 export default async function EditPages({ searchParams }: { searchParams: Promise<{ p?: string; saved?: string }> }) {

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage, getSettings, localPage } from "@/lib/content";
 import { getDict, isLang } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
-import { ICONS } from "@/lib/services";
-import { ContactForm } from "@/components/ContactForm";
-import { PageHero } from "@/components/Parts";
-import { Reveal } from "@/components/Reveal";
+import { pageMeta } from "@/lib/site/seo";
+import { ICONS } from "@/lib/icons";
+import { ContactForm } from "@/components/site/ContactForm";
+import { PageHero } from "@/components/site/Parts";
+import { Reveal } from "@/components/motion/Reveal";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;

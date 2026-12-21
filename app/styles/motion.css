@@ -1,0 +1,79 @@
+/* Animasi: masuk, hover, hero, halaman */
+/* ===== Animasi ===== */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.hero .stack > * { animation: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* judul utama (elemen LCP) hanya bergeser, tidak memudar, agar langsung terhitung tampil */
+.hero .stack > h1 { animation-name: riseOnly; animation-duration: 0.7s; }
+@keyframes riseOnly { from { transform: translateY(18px); } to { transform: none; } }
+.hero .stack > *:nth-child(2) { animation-delay: 0.1s; }
+.hero .stack > *:nth-child(3) { animation-delay: 0.2s; }
+.hero .stack > *:nth-child(4) { animation-delay: 0.3s; }
+.hero .art img { animation: fadeIn 0.8s 0.2s both; }
+@media (hover: hover) and (pointer: fine) { .hero .art img { animation: fadeIn 0.8s 0.2s both, float 6s ease-in-out 1.2s infinite; } }
+
+/* Animasi masuk (diputar oleh components/motion/Reveal.tsx dengan Web Animations API).
+   Kelas ini hanya keadaan awal "tersembunyi"; dilepas saat animasi dimulai. */
+.rv { opacity: 0; will-change: opacity, transform; }
+.rv-up { transform: translateY(28px); }
+.rv-left { transform: translateX(-40px); }
+.rv-right { transform: translateX(40px); }
+.rv-zoom { transform: scale(0.92); }
+.rv-fade { transform: none; }
+.rv-line { opacity: 1; transform: scaleX(0); transform-origin: left; }
+
+.site-head { transition: box-shadow 0.25s ease; }
+.site-head.scrolled { box-shadow: 0 6px 24px rgba(10, 10, 10, 0.08); }
+.nav.open { animation: drop 0.25s ease both; }
+.nav a:not(.btn) { position: relative; }
+.nav a:not(.btn):not(.act):not(.lang-sw)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+.nav a:not(.btn):not(.act):not(.lang-sw):hover::after { transform: scaleX(1); }
+
+.btn { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.btn:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10, 10, 10, 0.18); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn-gold:hover { background: #ffd04d; }
+.btn-line:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.btn-dark:hover { background: #26261f; }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
+
+.card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(10, 10, 10, 0.1); border-color: #bdbcb4; }
+.more { font-weight: 600; transition: transform 0.2s ease; display: inline-block; }
+.card .more { margin-top: auto; align-self: flex-start; }
+.more:hover { opacity: 1; transform: translateX(4px); }
+
+.work .ph { transition: box-shadow 0.3s ease; }
+.work .ph img { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.work a:hover { opacity: 1; }
+.work a:hover .ph img, .work:hover .ph img { transform: scale(1.06); }
+.work a:hover .ph { box-shadow: 0 14px 32px rgba(10, 10, 10, 0.18); }
+.member .ph { transition: transform 0.3s ease; }
+.member:hover .ph { transform: scale(1.02); }
+
+.pill, .chip { transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.pill:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.chip:hover:not(.on) { border-color: var(--ink); opacity: 1; transform: translateY(-1px); }
+.spec { border: 1px solid #3a3a36; border-radius: 10px; padding: 22px; font-size: 17px; font-weight: 500; transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease; }
+.spec:hover { border-color: var(--gold); background: #15150f; transform: translateY(-3px); }
+
+.in { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.in:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.55); }
+.msg-ok, .msg-err { animation: fadeUp 0.4s ease both; }
+
+.cta { position: relative; overflow: hidden; }
+.cta::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); transform: translateX(-100%); animation: shine 5s ease-in-out 1s 3; pointer-events: none; }
+@keyframes shine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* admin: transisi halus saja */
+.nv { transition: background-color 0.2s ease, color 0.2s ease; }
+.nv:not(.on):hover { background: #1c1c18; color: #fff; opacity: 1; }
+.acard { animation: fadeIn 0.2s ease both; }
+.inbox-item { transition: background-color 0.2s ease; }
+.inbox-item:hover { background: #faf9f4; opacity: 1; }
+tbody tr { transition: background-color 0.2s ease; }
+tbody tr:hover { background: #faf9f4; }

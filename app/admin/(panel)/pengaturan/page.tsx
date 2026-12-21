@@ -1,4 +1,4 @@
-import { saveSettings } from "@/lib/admin-actions";
+import { saveSettings } from "@/lib/actions/admin";
 import { getSettings } from "@/lib/content";
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { deleteWork, toggleWork } from "@/lib/admin-actions";
+import { deleteWork, toggleWork } from "@/lib/actions/admin";
 import { CATEGORIES, categoryLabel, type Work } from "@/lib/content";
 import { createClient, hasSupabase } from "@/lib/supabase/server";
 

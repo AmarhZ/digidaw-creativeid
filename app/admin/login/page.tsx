@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { login } from "@/lib/admin-actions";
-import { Logo } from "@/components/Logo";
+import { login } from "@/lib/actions/admin";
+import { Logo } from "@/components/site/Logo";
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(login, null);

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CATEGORIES, getPage, getPublishedWorks, localPage } from "@/lib/content";
 import { getDict, isLang } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
-import { CtaBand, PageHero } from "@/components/Parts";
-import { WorksBrowser } from "@/components/WorksBrowser";
+import { pageMeta } from "@/lib/site/seo";
+import { CtaBand, PageHero } from "@/components/site/Parts";
+import { WorksBrowser } from "@/components/site/WorksBrowser";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;

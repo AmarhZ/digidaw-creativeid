@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage, localPage } from "@/lib/content";
 import { getDict, href, isLang } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
-import { CtaBand, PageHero, SectionHead } from "@/components/Parts";
-import { Reveal } from "@/components/Reveal";
+import { pageMeta } from "@/lib/site/seo";
+import { CtaBand, PageHero, SectionHead } from "@/components/site/Parts";
+import { Reveal } from "@/components/motion/Reveal";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;

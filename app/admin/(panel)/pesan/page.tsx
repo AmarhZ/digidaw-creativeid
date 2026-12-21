@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { setMessageStatus } from "@/lib/admin-actions";
+import { setMessageStatus } from "@/lib/actions/admin";
 import type { Message } from "@/lib/content";
 import { createClient, hasSupabase } from "@/lib/supabase/server";
 

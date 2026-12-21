@@ -3,9 +3,9 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource/chakra-petch/latin-500.css";
 import "@fontsource/chakra-petch/latin-600.css";
 import "@fontsource/chakra-petch/latin-700.css";
-import "./globals.css";
+import "./styles/index.css";
 import { getSettings } from "@/lib/content";
-import { siteUrl } from "@/lib/site-url";
+import { siteUrl } from "@/lib/site/url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();

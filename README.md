@@ -16,7 +16,7 @@ Tanpa `.env.local`, website tetap tampil dengan teks bawaan, tetapi formulir dan
 - `app/(site)`: Beranda, Tentang, Layanan, Karya, Kontak
 - `app/admin`: login, dasbor, halaman, karya, pesan, pengaturan
 - `proxy.ts`: melindungi /admin
-- `lib/admin-actions.ts`: semua aksi admin (setiap aksi memeriksa login, dan RLS Supabase memeriksa ulang)
+- `lib/actions/admin.ts`: semua aksi admin (setiap aksi memeriksa login, dan RLS Supabase memeriksa ulang)
 - `supabase/schema.sql`: tabel, kebijakan RLS, bucket gambar
 
 ## Performa
@@ -30,5 +30,41 @@ Tanpa `.env.local`, website tetap tampil dengan teks bawaan, tetapi formulir dan
 - Gambar pratinjau (Open Graph) otomatis, halaman 404 dan error khusus.
 - Pembatas formulir kontak di database (jalankan `supabase/migrations/002_detail_karya_dan_pembatas.sql`).
 - Animasi muncul memakai pengecekan posisi (bukan hanya IntersectionObserver) agar tidak ada elemen yang tertinggal tersembunyi.
-- Dua bahasa: Indonesia di `/`, Inggris di `/en` (kamus di `lib/i18n.ts`, pengalih di menu atas, hreflang dan sitemap otomatis). Terjemahan konten diisi di admin; jalankan `supabase/migrations/003_bahasa_inggris.sql`.
+- Dua bahasa: Indonesia di `/`, Inggris di `/en` (kamus di `lib/i18n/id.ts` dan `lib/i18n/en.ts`, pengalih di menu atas, hreflang dan sitemap otomatis). Terjemahan konten diisi di admin; jalankan `supabase/migrations/003_bahasa_inggris.sql`.
 - Kembali ke atas dengan cincin progres, FAQ di halaman Layanan, efek kilau tombol.
+
+## Struktur proyek
+```
+app/
+  layout.tsx, not-found.tsx, error.tsx, robots.ts, sitemap.ts, opengraph-image.tsx
+  styles/            CSS dipecah per tema; index.css mengatur urutan (urutan = kaskade, jangan diubah sembarangan)
+    base.css           warna, tipografi, tata letak umum
+    site.css           header, hero, kartu, formulir, footer
+    admin.css          panel admin
+    motion.css         keadaan awal animasi masuk, hover, hero
+    responsive.css     titik henti responsif, navbar transparan, kerangka pemuatan
+    motion-pages.css   animasi halaman, bar progres, footer
+    features.css       WhatsApp, rincian karya, kembali ke atas, FAQ
+  (site)/[lang]/     halaman publik (lang = id atau en; id tanpa awalan lewat proxy.ts)
+  admin/             login dan panel admin (dilindungi proxy.ts)
+components/
+  site/              header, footer, kartu karya, formulir, tombol WhatsApp, kembali ke atas
+  motion/            Reveal (animasi masuk) dan ScrollProgress
+  admin/             navigasi dan formulir admin
+lib/
+  actions/           server action: admin.ts (butuh login) dan public.ts (formulir kontak)
+  content/           index.ts (pengambilan data, cache), shared.ts (tipe, nilai bawaan, helper bahasa)
+  i18n/              index.ts (helper), id.ts dan en.ts (kamus; kunci harus sama, dicek TypeScript)
+  site/              seo.ts (metadata, hreflang) dan url.ts (alamat situs)
+  supabase/          klien publik (tanpa cookie) dan klien server (admin)
+  icons.tsx          ikon layanan
+scripts/clean-stale.mjs   membersihkan berkas lama bila zip menimpa folder lama
+supabase/            schema.sql dan migrations/
+proxy.ts             rewrite bahasa dan perlindungan /admin
+```
+
+## Animasi
+- **Muncul saat scroll** (`components/motion/Reveal.tsx`): IntersectionObserver memicu Web Animations API (opacity dan transform dijalankan compositor, tanpa timer atau kelas sisa). Ada jaring pengaman pengecekan posisi agar tidak ada elemen yang tertinggal tersembunyi.
+- **Bar progres scroll**: CSS murni (`animation-timeline: scroll()`), dengan cadangan JavaScript untuk browser lama.
+- **Kembali ke atas**: diperbarui langsung ke DOM tanpa merender ulang React.
+- Semua animasi mati bila pengguna memilih "kurangi gerakan" di sistemnya.

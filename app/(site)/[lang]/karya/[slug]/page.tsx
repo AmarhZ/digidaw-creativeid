@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CtaBand } from "@/components/Parts";
-import { Reveal } from "@/components/Reveal";
+import { CtaBand } from "@/components/site/Parts";
+import { Reveal } from "@/components/motion/Reveal";
 import { categoryLabel, getPublishedWorks, getWorkBySlug, localWork, workHref } from "@/lib/content";
 import { getDict, href, isLang, LANGS } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/site/seo";
 
 export const revalidate = 300;
 export const dynamicParams = true;

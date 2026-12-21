@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { WorkForm } from "@/components/WorkForm";
+import { WorkForm } from "@/components/admin/WorkForm";
 import type { Work } from "@/lib/content";
 import { createClient, hasSupabase } from "@/lib/supabase/server";
 

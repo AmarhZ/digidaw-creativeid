@@ -1,0 +1,68 @@
+/* Responsif, navbar transparan, kerangka pemuatan admin */
+/* ===== Responsif tambahan ===== */
+@media (max-width: 1000px) {
+  .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { gap: 40px; }
+  .adm-main { padding: 28px 28px; }
+}
+@media (max-width: 860px) {
+  .h2 { font-size: 36px; }
+  .hero .wrap { padding-top: calc(72px + var(--nav-h)); padding-bottom: 80px; }
+  .hero .art img { width: min(240px, 60%); }
+  .chip { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot-cols { gap: 36px; }
+
+  /* sidebar admin menjadi bilah atas */
+  .adm-side { flex: 1 1 100%; max-width: none; padding: 14px 16px; gap: 14px; position: sticky; top: 0; z-index: 15; height: auto; align-self: stretch; overflow: visible; }
+  .adm-nav { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .adm-nav .nv { white-space: nowrap; flex: none; gap: 8px; }
+  .adm-side > div:last-child { flex-direction: row !important; margin-top: 0 !important; }
+  .adm-side > div:last-child > * { flex: 1; }
+  .adm-main { flex: 1 1 100%; }
+  .inbox-list { max-width: none; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .g3 { grid-template-columns: minmax(0, 1fr); }
+  .btn { width: auto; }
+  .hero .stack .btn, .cta .btn { width: 100%; }
+  .hero-page .wrap { padding-top: calc(56px + var(--nav-h)); padding-bottom: 56px; }
+  .steps > div { gap: 16px; padding: 22px 0; }
+  .steps .n { font-size: 26px; width: 44px; }
+  .card { padding: 22px; }
+  .cta .wrap { padding-top: 48px; padding-bottom: 48px; }
+  .adm-main { padding: 20px 16px; }
+  .acard { padding: 20px; }
+  .adm-main .h1 { font-size: 28px; }
+}
+@media (max-width: 380px) {
+  .brand-t b { font-size: 20px; }
+  .brand-t span { letter-spacing: 0.22em; }
+  .h1 { font-size: 34px; }
+}
+@media (hover: none) {
+  .card:hover, .btn:hover, .spec:hover, .pill:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+
+/* ===== Navbar transparan di awal halaman ===== */
+.site-head { transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; }
+.brand-mark img { transition: filter 0.3s ease; }
+/* Warna sama dengan hero (hitam polos), jadi tampak transparan, tetapi kontras teks tetap terukur. Ganti ke transparent bila hero memakai gambar. */
+.site-head.top { background: var(--ink); border-bottom-color: transparent; color: #fff; }
+.site-head.top .brand-t span { color: #b8b8b1; }
+.site-head.top .nav a:not(.btn) { color: #fff; }
+.site-head.top .nav .btn { background: var(--gold); color: var(--ink); }
+.site-head.top .nav .btn:hover { background: #ffd04d; }
+.site-head.top .burger { background: transparent; border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+@media (max-width: 860px) {
+  .site-head.top .nav a:not(.btn) { color: var(--ink); }
+}
+
+/* kerangka pemuatan admin: muncul seketika saat pindah menu */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.skel { background: #e4e4df; border-radius: 8px; animation: pulse 1.2s ease-in-out infinite; }
+.admin-busy { height: 3px; background: var(--gold); position: fixed; left: 0; top: 0; z-index: 50; animation: sweep 1.2s ease-out both; transform-origin: left; width: 100%; }

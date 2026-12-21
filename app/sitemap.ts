@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getPublishedWorks } from "@/lib/content";
 import { href, LANGS } from "@/lib/i18n";
-import { workHref } from "@/lib/shared";
-import { siteUrl } from "@/lib/site-url";
+import { workHref } from "@/lib/content/shared";
+import { siteUrl } from "@/lib/site/url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();

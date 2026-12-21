@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPage, getPublishedWorks, localPage } from "@/lib/content";
 import { getDict, href, isLang } from "@/lib/i18n";
-import { ICONS } from "@/lib/services";
-import { ContactForm } from "@/components/ContactForm";
-import { SectionHead, WorkCard } from "@/components/Parts";
-import { Reveal } from "@/components/Reveal";
+import { ICONS } from "@/lib/icons";
+import { ContactForm } from "@/components/site/ContactForm";
+import { SectionHead, WorkCard } from "@/components/site/Parts";
+import { Reveal } from "@/components/motion/Reveal";
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

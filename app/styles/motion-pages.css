@@ -1,0 +1,42 @@
+/* Animasi tambahan: konten, footer, perpindahan halaman */
+/* ===== Animasi tambahan: konten, footer, perpindahan halaman ===== */
+@keyframes pageIn { from { transform: translateY(12px); } to { transform: none; } }
+.page-in { animation: pageIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+.scroll-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; z-index: 60; pointer-events: none; will-change: transform; }
+/* browser modern: progres scroll murni CSS (dijalankan compositor, tanpa JavaScript) */
+@supports (animation-timeline: scroll()) {
+  .scroll-bar { animation: sweep linear both; animation-timeline: scroll(root block); }
+}
+
+.foot-line { height: 3px; background: linear-gradient(90deg, var(--gold), rgba(255, 194, 26, 0.15)); }
+.foot-cols a:not(.brand) { display: inline-block; width: fit-content; transition: transform 0.2s ease, color 0.2s ease; }
+.foot-cols a:not(.brand):hover { opacity: 1; color: var(--gold); transform: translateX(5px); }
+.site-foot .brand-mark { transition: transform 0.4s ease; }
+.site-foot .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
+
+.ey { position: relative; display: inline-block; }
+.ey::after { content: ""; display: block; width: 36px; height: 3px; background: var(--gold); margin-top: 10px; transform-origin: left; }
+/* garis emas di bawah label: memanjang saat hero tampil, atau saat bagiannya selesai muncul */
+.hero .ey::after, .rv-played .ey::after { animation: sweep 0.9s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rv .ey::after { transform: scaleX(0); }
+
+.ph { position: relative; }
+.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%); transform: translateX(-120%); transition: transform 0.9s ease; pointer-events: none; }
+.work:hover .ph::after, .member:hover .ph::after { transform: translateX(120%); }
+.steps > div { transition: padding-left 0.25s ease, background-color 0.25s ease; }
+.steps > div:hover { padding-left: 12px; }
+.ico { transition: transform 0.3s ease, background-color 0.3s ease; }
+.card:hover .ico { transform: rotate(-6deg) scale(1.08); background: #1c1c18; }
+.num { transition: width 0.4s ease; }
+.card:hover .num { width: 96px; }
+
+@media (prefers-reduced-motion: reduce) { .scroll-bar { display: none; } .rv-line { transform: none; } }
+
+/* elemen yang masuk dari samping tidak boleh memunculkan scroll horizontal */
+.page-in, .site-foot { overflow-x: clip; }
+
+/* daftar halaman di admin: tanda kuning berupa garis horizontal di bawah item yang dipilih */
+.pg { display: block; padding: 12px 14px 9px; border-radius: 8px 8px 0 0; font-weight: 500; border-bottom: 3px solid transparent; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.pg:hover { background: var(--sand); opacity: 1; }
+.pg.on { font-weight: 600; background: var(--sand); border-bottom-color: var(--gold); }

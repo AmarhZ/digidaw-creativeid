@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Logo } from "@/components/Logo";
-import { AdminNav } from "@/components/AdminNav";
-import { logout } from "@/lib/admin-actions";
+import { Logo } from "@/components/site/Logo";
+import { AdminNav } from "@/components/admin/AdminNav";
+import { logout } from "@/lib/actions/admin";
 import { createClient, hasSupabase } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";

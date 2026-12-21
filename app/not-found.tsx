@@ -1,4 +1,4 @@
-import { NotFoundView } from "@/components/NotFoundView";
+import { NotFoundView } from "@/components/site/NotFoundView";
 import { getSettings } from "@/lib/content";
 
 export const metadata = { title: "404 | DIGIDAW Creative ID" };
