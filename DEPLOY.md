@@ -124,6 +124,7 @@ Fitur tambahan: tombol kembali ke atas dengan cincin progres, daftar FAQ di hala
 | Gejala | Penyebab dan solusi |
 |---|---|
 | `Can't resolve '@fontsource-variable/...'` | Jalankan `npm install`. Bila masih, hapus `node_modules` dan `.next`, lalu `npm install`. |
+| Vercel: `Export EXPERTISE doesn't exist in target module` (atau HOME_SERVICES, PROCESS, SERVICES, WHY) | Berkas versi lama tertinggal karena zip baru diekstrak menimpa folder lama. Sejak versi dua bahasa, halaman ada di `app/(site)/[lang]/`. Versi ini membersihkannya otomatis lewat `npm run build` (skrip `scripts/clean-stale.mjs`). Bila ingin manual: hapus `app/(site)/page.tsx`, `layout.tsx`, dan folder `tentang`, `layanan`, `karya`, `kontak` langsung di bawah `app/(site)/`. Saran: ekstrak zip ke folder kosong, bukan menimpa. |
 | Login: "Email atau kata sandi salah" | Cek kolom **Confirmed at** di Users (harus terisi), pastikan akun ada di proyek Supabase yang sama dengan isi `.env`, atau buat ulang akun dengan **Auto Confirm User**. |
 | Login: "Gagal masuk (...)" | Baca pesannya. Biasanya kunci API salah atau proyek Supabase dijeda. |
 | Pesan "Supabase belum dikonfigurasi" | `.env.local` kosong atau salah, atau server belum dijalankan ulang. Di Vercel, variabel belum diisi atau belum Redeploy. |
