@@ -40,6 +40,8 @@ export const id = {
   services: {
     title: "Layanan", ey: "Layanan Kami", discuss: "Diskusikan Proyek",
     cta: "Belum yakin layanan mana yang cocok?", ctaLabel: "Konsultasi Gratis",
+    priceEy: "Paket Harga", priceTitle: "Pilih paket yang sesuai, ubah kapan saja.", priceLead: "Titik awal yang transparan. Cakupan akhir kita sesuaikan dengan kebutuhan Anda.",
+    popular: "Paling diminati", choose: "Pilih Paket",
     faqEy: "Pertanyaan Umum", faqTitle: "Hal yang sering ditanyakan.",
     faq: [
       { q: "Berapa lama pembuatan sebuah website?", a: "Company profile biasanya 2 sampai 4 minggu. Toko online dan aplikasi kustom lebih lama, tergantung fitur. Kami berikan perkiraan waktu yang jelas setelah konsultasi." },

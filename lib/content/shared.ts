@@ -94,7 +94,66 @@ export type PageContent = {
   team?: { name: string; role: string; image_url?: string }[];
   /** terjemahan Inggris (opsional); bila kosong dipakai teks bawaan Inggris */
   en?: { heroTitle?: string; heroSubtitle?: string; cta1?: string; cta2?: string; story?: string };
+  /** paket harga (halaman Layanan) */
+  pricing?: Pricing;
 };
+
+export type PricingPlan = {
+  name: string;
+  from: string;
+  price: string;
+  desc: string;
+  features: string[];
+  popular?: boolean;
+  en?: { name: string; from: string; price: string; desc: string; features: string[] };
+};
+export type Pricing = { enabled: boolean; note: string; noteEn: string; plans: PricingPlan[] };
+export const PRICING_SLOTS = 3;
+
+/** Contoh paket. Harga hanyalah contoh: ubah di Admin > Halaman > Layanan sebelum ditampilkan. */
+export const DEFAULT_PRICING: Pricing = {
+  enabled: false,
+  note: "Harga di atas adalah perkiraan awal. Penawaran tertulis disusun setelah konsultasi gratis.",
+  noteEn: "Prices above are starting estimates. A written quote follows after a free consultation.",
+  plans: [
+    {
+      name: "Starter", from: "Mulai dari", price: "Rp 2.500.000", desc: "Untuk bisnis yang baru memulai kehadiran digital.",
+      features: ["Hingga 5 halaman", "Desain responsif di semua perangkat", "Formulir kontak dan tombol WhatsApp", "Optimasi SEO dasar", "Panel admin untuk mengubah konten", "Pelatihan singkat saat serah terima"],
+      en: { name: "Starter", from: "Starting from", price: "", desc: "For businesses taking their first step online.",
+        features: ["Up to 5 pages", "Responsive on every device", "Contact form and WhatsApp button", "Basic SEO setup", "Admin panel to edit content", "Short training at handover"] },
+    },
+    {
+      name: "Business", from: "Mulai dari", price: "Rp 7.500.000", desc: "Untuk bisnis yang ingin tampil lengkap dan siap tumbuh.", popular: true,
+      features: ["Hingga 12 halaman", "Dua bahasa (Indonesia dan Inggris)", "Katalog produk atau blog", "SEO lanjutan dan analitik", "Notifikasi email untuk pesan masuk", "Pemeliharaan 3 bulan"],
+      en: { name: "Business", from: "Starting from", price: "", desc: "For businesses that want a complete site built to grow.",
+        features: ["Up to 12 pages", "Two languages (Indonesian and English)", "Product catalog or blog", "Advanced SEO and analytics", "Email alerts for new messages", "3 months of maintenance"] },
+    },
+    {
+      name: "Custom", from: "Sesuai kebutuhan", price: "Hubungi kami", desc: "Untuk aplikasi web, mobile, dan software kustom.",
+      features: ["Aplikasi web dan mobile", "Sistem kustom dan integrasi", "Analisis kebutuhan mendalam", "Tim khusus dengan jadwal terukur", "Dukungan dan pemeliharaan berkelanjutan"],
+      en: { name: "Custom", from: "Tailored to you", price: "Contact us", desc: "For web apps, mobile apps, and custom software.",
+        features: ["Web and mobile apps", "Custom systems and integrations", "In-depth requirements analysis", "Dedicated team with a clear timeline", "Ongoing support and maintenance"] },
+    },
+  ],
+};
+
+/** Paket harga yang tersimpan, atau contoh bawaan (nonaktif) bila belum pernah diatur. */
+export function getPricing(page: PageContent): Pricing {
+  const p = page.pricing;
+  if (!p) return DEFAULT_PRICING;
+  return { enabled: p.enabled === true, note: p.note ?? "", noteEn: p.noteEn ?? "", plans: (p.plans ?? []).slice(0, PRICING_SLOTS) };
+}
+
+export function localPlan(p: PricingPlan, lang: "id" | "en") {
+  if (lang === "id" || !p.en) return { name: p.name, from: p.from, price: p.price, desc: p.desc, features: p.features };
+  return {
+    name: p.en.name || p.name,
+    from: p.en.from || p.from,
+    price: p.en.price || p.price,
+    desc: p.en.desc || p.desc,
+    features: p.en.features?.length ? p.en.features : p.features,
+  };
+}
 
 export const HOME_SECTIONS: { key: string; label: string }[] = [
   { key: "works", label: "Karya Pilihan" },

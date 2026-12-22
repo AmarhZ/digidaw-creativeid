@@ -68,3 +68,9 @@ proxy.ts             rewrite bahasa dan perlindungan /admin
 - **Bar progres scroll**: CSS murni (`animation-timeline: scroll()`), dengan cadangan JavaScript untuk browser lama.
 - **Kembali ke atas**: diperbarui langsung ke DOM tanpa merender ulang React.
 - Semua animasi mati bila pengguna memilih "kurangi gerakan" di sistemnya.
+
+## Fitur tambahan
+
+- `lib/site/notify.ts`: notifikasi email lewat Resend (lihat DEPLOY.md bagian 10).
+- `components/site/Pricing.tsx`, `components/admin/PricingEditor.tsx`: paket harga, data di `page_content.services.pricing` (JSON).
+- `components/site/Mockup.tsx`: bingkai browser/ponsel untuk gambar karya, gaya di `app/styles/features.css`.

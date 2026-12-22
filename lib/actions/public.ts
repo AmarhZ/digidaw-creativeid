@@ -2,6 +2,9 @@
 
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
+import { after } from "next/server";
+import { getSettings } from "@/lib/content";
+import { notifyEnabled, notifyNewMessage } from "@/lib/site/notify";
 import { getDict, isLang } from "@/lib/i18n";
 import { createClient, hasSupabase } from "@/lib/supabase/server";
 
@@ -36,5 +39,11 @@ export async function sendMessage(_prev: FormState, formData: FormData): Promise
   const { error } = await supabase.from("messages").insert({ name, email, phone: phone || null, company: company || null, message, ip_hash });
   if (error?.message?.includes("rate_limit")) return { ok: false, error: f.eRate };
   if (error) return { ok: false, error: f.eFail };
+
+  // email notifikasi dikirim setelah balasan ke pengunjung, jadi formulir tidak menunggu
+  if (notifyEnabled()) {
+    const data = { name, email, phone: phone || null, company: company || null, message, lang: (isLang(l) ? l : "id") as "id" | "en" };
+    after(async () => notifyNewMessage(data, (await getSettings()).email));
+  }
   return { ok: true };
 }

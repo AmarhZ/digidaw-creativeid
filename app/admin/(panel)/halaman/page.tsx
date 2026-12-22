@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { savePage } from "@/lib/actions/admin";
+import { PricingEditor } from "@/components/admin/PricingEditor";
 import { ClientsEditor, TeamEditor, TestimonialsEditor } from "@/components/admin/ListEditors";
 import { HOME_SECTIONS, PAGE_LABELS, getPage, type PageKey } from "@/lib/content";
 
@@ -99,6 +100,7 @@ export default async function EditPages({ searchParams }: { searchParams: Promis
               <TestimonialsEditor initial={page.testimonials ?? []} />
             </>
           )}
+          {key === "services" && <PricingEditor page={page} />}
           {key === "about" && <TeamEditor initial={page.team ?? []} />}
 
           <div><button className="btn btn-dark" type="submit">Simpan dan Terbitkan</button></div>

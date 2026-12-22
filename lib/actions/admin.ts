@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { CATEGORIES, DEFAULT_SETTINGS, HOME_SECTIONS, slugify, type PageKey } from "@/lib/content";
+import { CATEGORIES, DEFAULT_SETTINGS, HOME_SECTIONS, PRICING_SLOTS, slugify, type PageKey, type Pricing, type PricingPlan } from "@/lib/content";
 import { createClient, hasSupabase, requireAdmin } from "@/lib/supabase/server";
 
 const str = (fd: FormData, k: string, max = 2000) => String(fd.get(k) ?? "").trim().slice(0, max);
@@ -81,6 +81,32 @@ export async function savePage(fd: FormData) {
     next.testimonials = q
       .map((_, i) => ({ quote: String(q[i]).trim().slice(0, 500), name: String(n[i] ?? "").trim().slice(0, 80), role: String(r[i] ?? "").trim().slice(0, 120) }))
       .filter((t) => t.quote && t.name);
+  }
+  if (key === "services") {
+    const lines = (k: string) => str(fd, k, 1500).split(/\r?\n/).map((v) => v.trim().slice(0, 120)).filter(Boolean).slice(0, 10);
+    const hot = Number.parseInt(str(fd, "pr_popular", 3), 10);
+    const plans: PricingPlan[] = [];
+    for (let i = 0; i < PRICING_SLOTS; i++) {
+      const name = str(fd, `pr_name_${i}`, 40);
+      if (!name) continue;
+      plans.push({
+        name,
+        from: str(fd, `pr_from_${i}`, 40),
+        price: str(fd, `pr_price_${i}`, 40),
+        desc: str(fd, `pr_desc_${i}`, 160),
+        features: lines(`pr_features_${i}`),
+        popular: hot === i,
+        en: {
+          name: str(fd, `pr_en_name_${i}`, 40),
+          from: str(fd, `pr_en_from_${i}`, 40),
+          price: str(fd, `pr_en_price_${i}`, 40),
+          desc: str(fd, `pr_en_desc_${i}`, 160),
+          features: lines(`pr_en_features_${i}`),
+        },
+      });
+    }
+    const pricing: Pricing = { enabled: fd.get("pr_enabled") === "on", note: str(fd, "pr_note", 300), noteEn: str(fd, "pr_note_en", 300), plans };
+    next.pricing = pricing;
   }
   if (key === "about") {
     next.story = str(fd, "story", 2000);

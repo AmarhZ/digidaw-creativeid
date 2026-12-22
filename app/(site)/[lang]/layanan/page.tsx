@@ -6,6 +6,7 @@ import { getDict, href, isLang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site/seo";
 import { CtaBand, PageHero, SectionHead } from "@/components/site/Parts";
 import { Reveal } from "@/components/motion/Reveal";
+import { Pricing } from "@/components/site/Pricing";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -17,7 +18,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = getDict(lang);
-  const page = localPage(await getPage("services"), "services", lang);
+  const rawPage = await getPage("services");
+  const page = localPage(rawPage, "services", lang);
   const SERVICES = t.list.services;
   return (
     <>
@@ -40,6 +42,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
           </div>
         </section>
       ))}
+
+      <Pricing page={rawPage} lang={lang} />
 
       <section className="sec">
         <div className="wrap stack" style={{ gap: 40 }}>

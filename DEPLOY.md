@@ -138,3 +138,25 @@ Fitur tambahan: tombol kembali ke atas dengan cincin progres, daftar FAQ di hala
 - Kunci **anon** aman berada di browser. Keamanan data dijaga aturan akses (RLS) di `schema.sql`.
 - **Jangan pernah** memasukkan kunci `service_role` ke Vercel atau kode.
 - Notifikasi email untuk pesan baru belum ada, jadi cek menu **Pesan Masuk** secara berkala.
+
+
+## 10. Notifikasi email pesan baru (opsional)
+
+Agar Anda menerima email setiap ada pesan dari formulir kontak:
+
+1. Daftar gratis di https://resend.com, lalu buat **API Key** (menu API Keys).
+2. Di Vercel > Settings > Environment Variables, tambahkan:
+   - `RESEND_API_KEY` = kunci dari Resend (rahasia, jangan dibagikan atau dimasukkan ke kode).
+   - `NOTIFY_EMAIL_TO` = email penerima (boleh beberapa, pisahkan koma). Bila kosong, dipakai Email di Admin > Pengaturan Situs.
+   - `NOTIFY_EMAIL_FROM` (opsional) = pengirim, misalnya `DIGIDAW <notif@domain-anda.com>`. Bawaannya `onboarding@resend.dev`, yang hanya bisa mengirim ke email pemilik akun Resend. Untuk mengirim ke alamat lain, verifikasi domain Anda di Resend.
+3. Deploy ulang (Redeploy) agar variabel terbaca.
+
+Email dikirim di latar belakang, jadi pengunjung tidak menunggu. Bila email gagal terkirim, pesan tetap tersimpan di Admin > Pesan (cek Logs di Vercel). Membalas email notifikasi langsung menjawab pengirim.
+
+## 11. Paket harga
+
+Admin > Halaman > **Layanan** > kartu **Paket Harga**. Isian awal hanyalah contoh dan bagian ini **nonaktif** sampai Anda mencentang "Tampilkan bagian paket harga". Ubah nama, harga, dan fitur (versi Indonesia dan English), pilih paket yang diberi label "Paling diminati", lalu simpan. Tidak perlu migrasi SQL.
+
+## 12. Mockup karya
+
+Gambar karya otomatis dibingkai: jendela browser untuk Website, Web App, dan Software; ponsel untuk Mobile App. Karya tanpa gambar menampilkan rangka wireframe sesuai kategori. Untuk hasil terbaik, unggah tangkapan layar utuh (rasio sekitar 16:10 untuk browser, vertikal untuk ponsel). Alamat pada bilah browser diambil dari tautan proyek.

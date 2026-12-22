@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Image from "next/image";
+import { Mockup } from "@/components/site/Mockup";
 import { categoryLabel, localWork, workHref, type Work } from "@/lib/content/shared";
 import { getDict, href, type Lang } from "@/lib/i18n";
 import { Reveal } from "@/components/motion/Reveal";
@@ -43,13 +43,7 @@ export function WorkCard({ work, ratio = "r43", delay = 0, lang = "id" }: { work
   const lw = localWork(work, lang);
   const body = (
     <>
-      <div className={`ph ${ratio}`}>
-        {work.image_url ? (
-          <Image src={work.image_url} alt={lw.title} width={800} height={600} sizes="(max-width: 860px) 100vw, 50vw" />
-        ) : (
-          t.common.noImage
-        )}
-      </div>
+      <Mockup category={work.category} src={work.image_url} alt={lw.title} link={work.link_url} name={lw.title} ratio={ratio} sizes="(max-width: 860px) 100vw, 50vw" />
       <div className="stack" style={{ gap: 6 }}>
         <span className="tag">{categoryLabel(work.category, lang)}</span>
         <span className="h" style={{ fontSize: 22, fontWeight: 600 }}>{lw.title}</span>

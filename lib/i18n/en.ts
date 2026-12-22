@@ -42,6 +42,8 @@ export const en: Dict = {
   services: {
     title: "Services", ey: "Our Services", discuss: "Discuss Your Project",
     cta: "Not sure which service fits?", ctaLabel: "Free Consultation",
+    priceEy: "Pricing", priceTitle: "Pick a plan that fits. Change it any time.", priceLead: "A transparent starting point. We tailor the final scope to your needs.",
+    popular: "Most popular", choose: "Choose Plan",
     faqEy: "FAQ", faqTitle: "Frequently asked questions.",
     faq: [
       { q: "How long does it take to build a website?", a: "A company profile usually takes 2 to 4 weeks. Online stores and custom applications take longer depending on features. We give you a clear estimate after the consultation." },

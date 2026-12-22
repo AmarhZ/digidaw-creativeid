@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/site/Parts";
+import { Mockup } from "@/components/site/Mockup";
 import { Reveal } from "@/components/motion/Reveal";
 import { categoryLabel, getPublishedWorks, getWorkBySlug, localWork, workHref } from "@/lib/content";
 import { getDict, href, isLang, LANGS } from "@/lib/i18n";
@@ -76,9 +77,7 @@ export default async function WorkDetail({ params }: { params: Promise<{ lang: s
         <div className="wrap stack" style={{ gap: 48 }}>
           {work.image_url && (
             <Reveal variant="zoom">
-              <div className="ph r169" style={{ position: "relative", padding: 0 }}>
-                <Image src={work.image_url} alt={lw.title} fill priority sizes="(max-width: 1200px) 100vw, 1140px" />
-              </div>
+              <Mockup category={work.category} src={work.image_url} alt={lw.title} link={work.link_url} name={lw.title} ratio="r169" priority sizes="(max-width: 1200px) 100vw, 1140px" />
             </Reveal>
           )}
 
