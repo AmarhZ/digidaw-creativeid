@@ -111,3 +111,33 @@
 .work:hover .mk-browser, .work:hover .mk-phone { transform: translateY(-3px); }
 .mk-browser, .mk-phone { transition: transform 0.3s ease; }
 @media (max-width: 640px) { .mk-browser { width: 90%; } .mk-phone { max-width: 54%; } }
+
+/* ---------- tekstur latar (halus, mengikuti palet hitam, emas, krem) ---------- */
+/* bagian putih: titik-titik seperti papan gambar */
+.sec:not(.sec-sand):not(.sec-dark) {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.1) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+/* bagian krem: garis kisi tipis seperti kertas teknik */
+.sec-sand {
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+/* bagian gelap: titik putih redup, hero ditambah cahaya emas di sudut */
+.sec-dark, .site-foot {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+.hero {
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(255, 194, 26, 0.16), transparent 42%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.3px);
+  background-size: auto, 24px 24px;
+}
+/* pita emas: garis diagonal tipis */
+.cta {
+  background-image: repeating-linear-gradient(135deg, rgba(10, 10, 10, 0.06) 0 2px, transparent 2px 16px);
+}
+@media print { .sec, .sec-sand, .sec-dark, .site-foot, .hero, .cta { background-image: none !important; } }

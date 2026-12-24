@@ -74,3 +74,5 @@ proxy.ts             rewrite bahasa dan perlindungan /admin
 - `lib/site/notify.ts`: notifikasi email lewat Resend (lihat DEPLOY.md bagian 10).
 - `components/site/Pricing.tsx`, `components/admin/PricingEditor.tsx`: paket harga, data di `page_content.services.pricing` (JSON).
 - `components/site/Mockup.tsx`: bingkai browser/ponsel untuk gambar karya, gaya di `app/styles/features.css`.
+
+- Tekstur latar: bagian `features.css` paling bawah ("tekstur latar"). Putih bertitik, krem berkisi, gelap bertitik redup dengan cahaya emas di hero, pita emas bergaris diagonal. Untuk menghapusnya, hapus blok itu.
